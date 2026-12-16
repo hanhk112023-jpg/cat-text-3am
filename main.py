@@ -26,6 +26,7 @@ TEXT = (
 
 def main() -> int:
     assert 1 <= len(TEXT) <= 120 and "\n" not in TEXT
+    assert TEXT == TEXT.strip() and TEXT.isprintable()
     try:
         os.makedirs("/output", exist_ok=True)
         with open("/output/entry.txt", "w", encoding="utf-8") as fh:
